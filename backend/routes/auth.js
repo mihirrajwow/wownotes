@@ -18,6 +18,12 @@ router.get(
         session: true,
     }),
     (req, res) => {
+        // Logging the callback for debugging purposes %%
+        console.log("CALLBACK", {
+            user: String(req.user._id),
+            course: req.user.course,
+            sid: req.sessionID,
+        });
         // Set cookie explicitly before redirecting
         res.cookie("connect.sid", req.sessionID, {
             httpOnly: true,
@@ -25,7 +31,7 @@ router.get(
             sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 24 * 60 * 60 * 1000,
         });
-        
+
         if (!req.user.course) {
             return res.redirect(`${process.env.CLIENT_URL}/onboarding`);
         }
@@ -33,6 +39,13 @@ router.get(
     },
 );
 router.get("/me", (req, res) => {
+    // Logging the request for debugging purposes %%
+    console.log("ME", {
+        hasCookie: !!req.headers.cookie,
+        sid: req.sessionID,
+        passport: req.session?.passport,
+        found: !!req.user,
+    });
     if (!req.isAuthenticated()) return res.status(401).json({ user: null });
     res.json({ user: req.user });
 });
