@@ -31,7 +31,7 @@ const Subscription = require("../models/Subscription");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const GEMINI_MODEL = "gemini-3.1-flash-lite-preview";
+const GEMINI_MODEL = "gemini-3.1-flash-lite";
 const MAX_SCAN_PAGES = 80;   // topic-search ceiling (500 RPD is comfortable)
 
 // ─── Auth middleware (same pattern as resources.js) ───────────────────────────

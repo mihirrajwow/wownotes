@@ -112,7 +112,7 @@ userSchema.pre("save", function (next) {
                 this.branch = branchFromRoll(local);
             }
         } else {
-            this.roll = null;
+            this.roll = undefined; // omit: a sparse unique index still indexes null
             this.branch = this.branch || null;
         }
     }
