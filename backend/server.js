@@ -122,10 +122,21 @@ app.use(
 );
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 
+const keyGenerator = (req) => req.get("x-client-ip") || req.ip;
+
 // Larger limit for upload routes; standard limit for everything else
-app.use("/api/upload", rateLimit({ windowMs: 15 * 60 * 1000, max: 30 }));
-app.use("/api/payment", rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }));
-app.use("/api/", rateLimit({ windowMs: 15 * 60 * 1000, max: 150 }));
+app.use(
+    "/api/upload",
+    rateLimit({ windowMs: 15 * 60 * 1000, max: 30, keyGenerator }),
+);
+app.use(
+    "/api/payment",
+    rateLimit({ windowMs: 15 * 60 * 1000, max: 20, keyGenerator }),
+);
+app.use(
+    "/api/",
+    rateLimit({ windowMs: 15 * 60 * 1000, max: 150, keyGenerator }),
+);
 
 // NOTE: Do NOT add express.json() before upload routes —
 // multer handles multipart/form-data parsing itself.
